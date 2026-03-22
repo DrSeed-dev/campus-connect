@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Connect Abeokuta — Hostels, Food & Student Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./output.css" />
+
+  <style>
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, h3 { font-family: "Syne", sans-serif; }
+    html { scroll-behavior: smooth; }
+    /* Card hover lift effect */
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    /* Bookmark filled state */
+    .bookmark-btn.saved svg { fill: #f97316; stroke: #f97316; }
+    /* Profile dropdown animation */
+    #profile-dropdown {
+      transform-origin: top right;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #profile-dropdown.hidden {
+      opacity: 0; transform: scale(0.95);
+      pointer-events: none; display: block !important; visibility: hidden;
+    }
+    #profile-dropdown:not(.hidden) { opacity: 1; transform: scale(1); visibility: visible; }
+    /* Back-to-top hidden state */
+    #back-to-top { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #back-to-top.hide-btn { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    /* ─── Empty state card shown when search/filter finds nothing ─── */
+    .empty-state {
+      grid-column: 1 / -1; /* span all columns */
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #9ca3af;
+    }
+  </style>
+
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-gray-100 transition-shadow duration-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-1 shrink-0">
+        <span class="font-display font-bold text-xl text-gray-900">Campus Connect</span>
+        <span class="w-2 h-2 rounded-full bg-brand-500 inline-block mb-3"></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="index.html" class="text-gray-600 hover:text-brand-500 transition-colors text-sm font-medium">Home</a>
+        <a href="#listings" class="text-gray-600 hover:text-brand-500 transition-colors text-sm font-medium">Listings</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3">
+        <div id="guest-buttons" class="flex items-center gap-2">
+          <a href="signin.html" class="text-sm font-semibold text-gray-600 border border-gray-200 hover:border-brand-500 hover:text-brand-500 px-4 py-2 rounded-lg transition-colors">Sign In</a>
+          <a href="signup.html" class="text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors">Sign Up</a>
+        </div>
+        <div id="auth-buttons" class="hidden items-center gap-3">
+          <button id="post-listing-btn" class="text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors">+ Post Listing</button>
+          <div class="relative">
+            <button id="avatar-btn" class="w-9 h-9 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2" aria-label="Open profile menu" aria-haspopup="true">
+              <span id="avatar-initials">JD</span>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 top-12 w-52 bg-white border border-gray-100 rounded-xl shadow-lg py-2 z-50">
+              <div class="px-4 py-2 border-b border-gray-100 mb-1">
+                <p id="dropdown-name" class="text-sm font-semibold text-gray-900">John Doe</p>
+                <p id="dropdown-email" class="text-xs text-gray-400 truncate"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2a404542446a4f524b475a464f04494547">[email&#160;protected]</a></p>
+              </div>
+              <a href="profile.html" class="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-500 transition-colors">👤 My Profile</a>
+              <a href="saved.html" class="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-500 transition-colors">🔖 Saved Listings</a>
+              <a href="my-listings.html" class="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-500 transition-colors">📋 My Listings</a>
+              <div class="border-t border-gray-100 mt-1 pt-1">
+                <button id="signout-btn" class="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-red-50 transition-colors">🚪 Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="menu-btn" class="md:hidden flex flex-col justify-center items-center gap-1.5 w-9 h-9 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="block w-5 h-0.5 bg-gray-700 transition-all duration-300"></span>
+        <span class="block w-5 h-0.5 bg-gray-700 transition-all duration-300"></span>
+        <span class="block w-5 h-0.5 bg-gray-700 transition-all duration-300"></span>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 flex flex-col gap-3">
+      <a href="index.html" class="text-gray-700 hover:text-brand-500 text-sm font-medium py-1">Home</a>
+      <a href="#listings" class="text-gray-700 hover:text-brand-500 text-sm font-medium py-1">Listings</a>
+      <div id="mobile-guest" class="flex flex-col gap-2 pt-2 border-t border-gray-100">
+        <a href="signin.html" class="text-center text-sm font-semibold text-gray-700 border border-gray-200 hover:border-brand-500 hover:text-brand-500 py-2.5 rounded-lg transition-colors">Sign In</a>
+        <a href="signup.html" class="text-center text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-lg transition-colors">Sign Up</a>
+      </div>
+      <div id="mobile-auth" class="hidden flex-col gap-2 pt-2 border-t border-gray-100">
+        <div class="flex items-center gap-3 py-1">
+          <div class="w-8 h-8 rounded-full bg-brand-500 text-white text-xs font-bold flex items-center justify-center shrink-0">
+            <span id="mobile-avatar-initials">JD</span>
+          </div>
+          <div>
+            <p id="mobile-user-name" class="text-sm font-semibold text-gray-900">John Doe</p>
+            <p class="text-xs text-gray-400">Student</p>
+          </div>
+        </div>
+        <button id="mobile-post-btn" class="text-center text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-lg transition-colors">+ Post Listing</button>
+        <a href="saved.html" class="text-sm text-gray-600 hover:text-brand-500 py-1">🔖 Saved Listings</a>
+        <a href="my-listings.html" class="text-sm text-gray-600 hover:text-brand-500 py-1">📋 My Listings</a>
+        <button id="mobile-signout-btn" class="text-left text-sm font-medium text-red-500 hover:text-red-600 py-1">🚪 Sign Out</button>
+      </div>
+    </nav>
+  </header>
+  <section class="pt-32 pb-20 px-4" style="background: linear-gradient(135deg, #fff7ed 0%, #ffffff 50%, #f0fdf4 100%);">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block mb-5">
+        <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">🎓 For Students in Abeokuta</span>
+      </div>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-gray-900 leading-tight mb-5">
+        Find hostels, food<br />
+        <span class="text-brand-500">&amp; deals</span><br />
+        in Abeokuta
+      </h1>
+      <p class="text-lg text-gray-500 max-w-xl mx-auto mb-8">
+        Your one-stop student hub for affordable hostels, local food spots,
+        and student marketplace deals around Abeokuta.
+      </p>
+      <div class="max-w-xl mx-auto mb-10">
+        <div class="flex items-center bg-white rounded-xl border border-gray-200 shadow-sm px-4 py-2 focus-within:ring-2 focus-within:ring-brand-500 transition-all">
+          <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+          </svg>
+          <input
+            id="main-search"
+            type="text"
+            placeholder="Search hostels, food spots, marketplace..."
+            class="flex-1 ml-3 text-sm text-gray-700 placeholder-gray-400 bg-transparent outline-none"
+          />
+          <button id="search-clear-btn" class="ml-3 bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shrink-0">Search</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500">
+        <span><strong class="text-brand-500 font-bold">120+</strong> Hostels listed</span>
+        <span class="text-gray-300 font-bold">|</span>
+        <span><strong class="text-brand-500 font-bold">80+</strong> Food spots</span>
+        <span class="text-gray-300 font-bold">|</span>
+        <span><strong class="text-brand-500 font-bold">300+</strong> Marketplace items</span>
+      </div>
+    </div>
+  </section>
+  <section id="listings" class="bg-white py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="font-display font-bold text-3xl text-gray-900 mb-2">Browse by Category</h2>
+        <p class="text-gray-500 text-sm">What are you looking for today?</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="rounded-2xl p-8 text-center border card-hover cursor-pointer group bg-orange-50 border-orange-100">
+          <div class="text-5xl mb-4">🏠</div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Hostels</h3>
+          <p class="text-sm text-gray-500 mb-4">Verified rooms and apartments for students across Abeokuta.</p>
+          <a href="#hostels-section" class="text-brand-500 font-semibold text-sm group-hover:underline">Browse hostels →</a>
+        </div>
+        <div class="rounded-2xl p-8 text-center border card-hover cursor-pointer group bg-green-50 border-green-100">
+          <div class="text-5xl mb-4">🍲</div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Food Spots</h3>
+          <p class="text-sm text-gray-500 mb-4">Affordable and tasty meals near your campus and hostel.</p>
+          <a href="#food-section" class="text-green-600 font-semibold text-sm group-hover:underline">Explore food →</a>
+        </div>
+        <div class="rounded-2xl p-8 text-center border card-hover cursor-pointer group bg-blue-50 border-blue-100">
+          <div class="text-5xl mb-4">🛍️</div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Marketplace</h3>
+          <p class="text-sm text-gray-500 mb-4">Buy and sell gadgets, books, furniture and more.</p>
+          <a href="#market-section" class="text-blue-500 font-semibold text-sm group-hover:underline">Visit market →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="food-section" class="bg-gray-50 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-display font-bold text-3xl text-gray-900 mb-1">Popular Food Spots</h2>
+          <p class="text-gray-500 text-sm">Tasty and affordable meals near campus</p>
+        </div>
+        <a href="#" class="hidden sm:block text-brand-500 hover:text-brand-600 font-semibold text-sm">See all →</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <span class="text-xs text-gray-400 font-medium mr-1">Filter:</span>
+        <button class="filter-pill active-pill text-xs px-3 py-1.5 rounded-full border border-brand-500 bg-brand-50 text-brand-600 font-semibold transition-colors" data-group="food-price" data-filter="all">All Prices</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="food-price" data-filter="under500">Under ₦500</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="food-price" data-filter="500to900">₦500 – ₦900</button>
+        <span class="text-gray-200">|</span>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="food-loc" data-filter="iberekodo">📍 Iberekodo</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="food-loc" data-filter="onikolobo">📍 Onikolobo</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="food-loc" data-filter="isale-igbein">📍 Isale Igbein</button>
+      </div>
+      <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+    </div>
+  </section>
+  <section id="hostels-section" class="bg-white py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-display font-bold text-3xl text-gray-900 mb-1">Featured Hostels</h2>
+          <p class="text-gray-500 text-sm">Verified rooms and apartments for students</p>
+        </div>
+        <a href="#" class="hidden sm:block text-brand-500 hover:text-brand-600 font-semibold text-sm">See all →</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <span class="text-xs text-gray-400 font-medium mr-1">Filter:</span>
+        <button class="filter-pill active-pill text-xs px-3 py-1.5 rounded-full border border-brand-500 bg-brand-50 text-brand-600 font-semibold" data-group="hostel-price" data-filter="all">All</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="hostel-price" data-filter="under150k">Under ₦150k</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="hostel-price" data-filter="150k-250k">₦150k – ₦250k</button>
+        <span class="text-gray-200">|</span>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="hostel-type" data-filter="self-contain">Self-Contain</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="hostel-type" data-filter="shared">Shared Room</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="hostel-type" data-filter="mini-flat">Mini Flat</button>
+      </div>
+      <div id="hostel-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+    </div>
+  </section>
+  <section id="market-section" class="bg-gray-50 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-display font-bold text-3xl text-gray-900 mb-1">Student Marketplace</h2>
+          <p class="text-gray-500 text-sm">Buy and sell with fellow students</p>
+        </div>
+        <a href="#" class="hidden sm:block text-brand-500 hover:text-brand-600 font-semibold text-sm">See all →</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <span class="text-xs text-gray-400 font-medium mr-1">Filter:</span>
+        <button class="filter-pill active-pill text-xs px-3 py-1.5 rounded-full border border-brand-500 bg-brand-50 text-brand-600 font-semibold" data-group="market-cat" data-filter="all">All</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="market-cat" data-filter="electronics">Electronics</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="market-cat" data-filter="books">Books</button>
+        <button class="filter-pill text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-500 hover:border-brand-500 hover:text-brand-500 font-medium transition-colors" data-group="market-cat" data-filter="furniture">Furniture</button>
+      </div>
+      <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+    </div>
+  </section>
+  <section class="bg-brand-500 py-16 px-4">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="font-display font-bold text-3xl text-white mb-3">Got a listing to share?</h2>
+      <p class="text-orange-100 text-base mb-8">Add your hostel, food spot, or marketplace item for free. Reach thousands of students in Abeokuta.</p>
+      <button id="cta-post-btn" class="bg-white text-brand-600 font-bold px-8 py-3.5 rounded-xl hover:bg-orange-50 shadow-md transition-colors">
+        + Add Your Listing — It's Free
+      </button>
+    </div>
+  </section>
+  <footer class="bg-gray-900 pt-12 pb-6 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 mb-10">
+        <div>
+          <div class="flex items-center gap-1 mb-3">
+            <span class="font-display font-bold text-xl text-white">Campus Connect</span>
+            <span class="w-2 h-2 rounded-full bg-brand-500 inline-block mb-3"></span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">The #1 student hub for hostels, food spots, and deals in Abeokuta. Built by students, for students.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-gray-500 mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-white text-sm transition-colors">Home</a></li>
+            <li><a href="#hostels-section" class="text-gray-400 hover:text-white text-sm transition-colors">Hostels</a></li>
+            <li><a href="#food-section" class="text-gray-400 hover:text-white text-sm transition-colors">Food Spots</a></li>
+            <li><a href="#market-section" class="text-gray-400 hover:text-white text-sm transition-colors">Marketplace</a></li>
+            <li><a href="signin.html" class="text-gray-400 hover:text-white text-sm transition-colors">Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-gray-500 mb-4">Contact</h4>
+          <ul class="space-y-2 text-sm text-gray-400 mb-5">
+            <li>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6a020f0606052a090b071a1f19090504040f091e44040d">[Soon&#160;To Come!]</a></li>
+            <li>📞 +234 916 817 2546</li>
+            <li>📍 Abeokuta, Ogun State</li>
+          </ul>
+          <div class="flex items-center gap-2">
+            <a href="#" aria-label="X / Twitter" class="bg-gray-800 hover:bg-brand-500 hover:text-white text-gray-400 rounded-full w-8 h-8 flex items-center justify-center transition-colors text-xs font-bold">𝕏</a>
+            <a href="#" aria-label="LinkedIn" class="bg-gray-800 hover:bg-brand-500 hover:text-white text-gray-400 rounded-full w-8 h-8 flex items-center justify-center transition-colors text-xs font-bold">in</a>
+            <a href="#" aria-label="Instagram" class="bg-gray-800 hover:bg-brand-500 hover:text-white text-gray-400 rounded-full w-8 h-8 flex items-center justify-center transition-colors text-xs font-bold">ig</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-5 text-center">
+        <p class="text-xs text-gray-600">&copy; 2025 Campus Connect Abeokuta. All rights reserved.  <span class="text-brand-100 font-semibold">DrSeed-Dev,</span>  Made this with ❤️ for Abeokuta students.</p>
+      </div>
+    </div>
+  </footer>
+  <button id="back-to-top" class="hide-btn fixed bottom-6 right-6 z-50 w-11 h-11 bg-brand-500 hover:bg-brand-600 text-white rounded-full shadow-lg flex items-center justify-center" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+  
+  <script src="listings-data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

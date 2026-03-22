@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Listings — Campus Connect Abeokuta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./output.css" />
+  <style>
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, h3 { font-family: "Syne", sans-serif; }
+    /* Clamp long text to 2 lines */
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+  <header class="w-full px-6 py-4 flex items-center justify-between max-w-6xl mx-auto border-b border-gray-100 bg-white">
+    <a href="index.html" class="flex items-center gap-1">
+      <span class="font-display font-bold text-xl text-gray-900">Campus Connect</span>
+      <span class="w-2 h-2 rounded-full bg-brand-500 inline-block mb-3"></span>
+    </a>
+    <a href="index.html" class="text-sm text-gray-500 hover:text-brand-500 transition-colors">← Back to home</a>
+  </header>
+  <div id="my-listings-page"></div>
+  <main class="max-w-3xl mx-auto px-4 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="font-display font-bold text-3xl text-gray-900 mb-1">📋 My Listings</h1>
+        <p class="text-gray-500 text-sm">
+          <strong id="my-listings-count" class="text-gray-700">0</strong> listing(s) posted by you
+        </p>
+      </div>
+      <button id="new-listing-btn"
+        class="bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+        + New Listing
+      </button>
+    </div>
+    <div id="my-listings-empty" class="hidden text-center py-20">
+      <p class="text-5xl mb-4">📝</p>
+      <h2 class="font-display font-bold text-xl text-gray-400 mb-2">No listings yet</h2>
+      <p class="text-sm text-gray-400 mb-6">Post your first hostel, food spot, or item for sale.</p>
+      <a href="post-listing.html"
+        class="inline-block bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors">
+        + Post a Listing
+      </a>
+    </div>
+    <div id="my-listings-grid" class="space-y-4"></div>
+  </main>
+  <script src="listings-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

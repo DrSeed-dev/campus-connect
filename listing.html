@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listing — Campus Connect Abeokuta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./output.css" />
+  <style>
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, h3 { font-family: "Syne", sans-serif; }
+    .bookmark-btn.saved svg { fill: #f97316; stroke: #f97316; }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+  <header class="w-full px-6 py-4 flex items-center justify-between max-w-4xl mx-auto border-b border-gray-100 bg-white">
+    <a href="index.html" class="flex items-center gap-1">
+      <span class="font-display font-bold text-xl text-gray-900">Campus Connect</span>
+      <span class="w-2 h-2 rounded-full bg-brand-500 inline-block mb-3"></span>
+    </a>
+    <button onclick="history.back()" class="text-sm text-gray-500 hover:text-brand-500 transition-colors">
+      ← Go back
+    </button>
+  </header>
+  <div id="listing-detail-page"></div>
+  <main class="max-w-2xl mx-auto px-4 py-10">
+    <div id="listing-detail-container" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+      <div class="animate-pulse">
+        <div class="h-48 bg-gray-100 rounded-xl mb-6"></div>
+        <div class="h-4 bg-gray-100 rounded w-1/4 mb-4"></div>
+        <div class="h-7 bg-gray-100 rounded w-3/4 mb-3"></div>
+        <div class="h-4 bg-gray-100 rounded w-1/3 mb-6"></div>
+        <div class="h-4 bg-gray-100 rounded mb-2"></div>
+        <div class="h-4 bg-gray-100 rounded mb-2"></div>
+        <div class="h-4 bg-gray-100 rounded w-2/3"></div>
+      </div>
+    </div>
+    <div id="listing-not-found" class="hidden text-center py-20">
+      <p class="text-5xl mb-4">🤔</p>
+      <h2 class="font-display font-bold text-xl text-gray-400 mb-2">Listing not found</h2>
+      <p class="text-sm text-gray-400 mb-6">This listing may have been removed or the link is broken.</p>
+      <a href="index.html" class="inline-block bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors">
+        Back to Home
+      </a>
+    </div>
+    <div class="mt-6 text-center">
+      <a href="index.html" class="text-sm text-brand-500 hover:text-brand-600 font-medium">
+        ← Browse all listings
+      </a>
+    </div>
+  </main>
+  <script src="listings-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
